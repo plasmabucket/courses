@@ -1,11 +1,11 @@
 -- Task 20, ex. 1
 SELECT
-    squad_id,
-    name AS SquadName
+    S.squad_id,
+    S.name AS SquadName
 FROM
     Squads S
 WHERE
-    S.leader_id NOT IN (SELECT dwarf_id FROM Dwarves);
+    S.leader_id NOT IN (SELECT D.dwarf_id FROM Dwarves D);
 
 
 -- Task 20, ex. 2
@@ -26,7 +26,7 @@ SELECT
 FROM
     Dwarves D
 WHERE
-    D.dwarf_id IN (SELECT I.owner_id FROM Items WHERE I.type = 'weapon');
+    D.dwarf_id IN (SELECT I.owner_id FROM Items I WHERE I.type = 'weapon');
 
 
 -- Task 20, ex. 4
