@@ -14,6 +14,7 @@ SELECT
             SELECT JSON_ARRAYAGG(da.assignment_id)
             FROM Dwarf_Assignments da
             WHERE d.dwarf_id = da.dwarf_id
+                AND da.end_date IS NULL
         ),
         KEY 'squad_ids' VALUE (
             SELECT JSON_ARRAYAGG(sm.squad_id)
@@ -46,6 +47,7 @@ SELECT
             SELECT JSON_ARRAYAGG(p.project_id)
             FROM Projects p
             WHERE w.workshop_id = p.workshop_id
+                AND p.status = 'in_progress'
         ),
         KEY 'input_material_ids' VALUE (
             SELECT JSON_ARRAYAGG(wm.material_id)
