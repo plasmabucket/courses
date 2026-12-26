@@ -1,4 +1,4 @@
--- Task 13, ex. 3*
+-- Task 12, ex. 3*
 WITH Squad_Stats AS (
     SELECT
         ms.squad_id,
